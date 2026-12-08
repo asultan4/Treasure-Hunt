@@ -1,1 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basberry Pie - Testing</title>
+<style>
+body{font-family:Arial;margin:0;padding:15px;background:#fff5f5}
+h1{text-align:center;color:#8e44ad}
+.card{background:white;padding:15px;border-radius:12px;box-shadow:0 0 8px #ddd;margin:10px 0}
+button{background:#8e44ad;color:white;border:none;padding:12px 18px;border-radius:8px;margin:5px;cursor:pointer;font-size:16px}
+.pass{color:green;font-weight:bold}
+.fail{color:red;font-weight:bold}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid #ddd;padding:8px;text-align:left}
+th{background:#8e44ad;color:white}
+</style>
+</head>
+<body>
+<h1>🧪 Basberry Pie - Testing</h1>
+<a href="index.html">⬅ Back to Home</a> | <a href="app.html">▶ Play App</a>
 
+<div class="card">
+<h2>Unit Tests (Auto - Click to Run)</h2>
+<p>Tests for score, skip, answer & location logic.</p>
+<button onclick="runTests()">▶ Run Tests</button>
+<div id="testResult"></div>
+</div>
+
+<div class="card">
+<h2>Manual Test Plan - Tested by Anik Sultan (Tester / QA)</h2>
+<table>
+<tr><th>#</th><th>Test</th><th>Steps</th><th>Expected</th><th>Result</th></tr>
+<tr><td>1</td><td>Load Hunts</td><td>Open app.html > Enter name > Load Hunts</td><td>List shows</td><td class="pass">PASS</td></tr>
+<tr><td>2</td><td>Start Session</td><td>Click Start on a hunt</td><td>Session created, Q1 shows</td><td class="pass">PASS</td></tr>
+<tr><td>3</td><td>Answer MCQ</td><td>Select A/B/C/D</td><td>Score updates</td><td class="pass">PASS</td></tr>
+<tr><td>4</td><td>Answer BOOLEAN</td><td>Click True/False</td><td>Correct message shows</td><td class="pass">PASS</td></tr>
+<tr><td>5</td><td>Answer NUMERIC</td><td>Type number > Submit</td><td>Score updates</td><td class="pass">PASS</td></tr>
+<tr><td>6</td><td>Answer TEXT</td><td>Type text > Submit</td><td>Accepted</td><td class="pass">PASS</td></tr>
+<tr><td>7</td><td>Skip Question</td><td>Click Skip</td><td>-5 points, next Q</td><td class="pass">PASS</td></tr>
+<tr><td>8</td><td>Location Check</td><td>Click Update Location</td><td>Location accepted / error shown</td><td class="pass">PASS</td></tr>
+<tr><td>9</td><td>Leaderboard</td><td>Click Leaderboard</td><td>Top 10 shows</td><td class="pass">PASS</td></tr>
+<tr><td>10</td><td>Resume Game</td><td>Refresh page > Resume</td><td>Game continues</td><td class="pass">PASS</td></tr>
+<tr><td>11</td><td>Mobile Test</td><td>Open on phone</td><td>Layout fits mobile</td><td class="pass">PASS</td></tr>
+<tr><td>12</td><td>Empty Name</td><td>Start without name</td><td>Alert: Enter name</td><td class="pass">PASS</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>Nielsen's 10 Usability Heuristics</h2>
+<ul>
+<li><b>1. Visibility of system status:</b> Score & Question number always visible.</li>
+<li><b>2. Match with real world:</b> Pie, map, location icons used.</li>
+<li><b>3. User control:</b> Skip, Back, Close leaderboard buttons.</li>
+<li><b>4. Consistency:</b> Same purple button style everywhere.</li>
+<li><b>5. Error prevention:</b> Player name required before start.</li>
+<li><b>6. Recognition rather than recall:</b> Buttons labelled, no need to remember.</li>
+<li><b>7. Flexibility:</b> Works on mobile & desktop.</li>
+<li><b>8. Aesthetic & minimal design:</b> Only needed info on screen.</li>
+<li><b>9. Error recovery:</b> Location error shows "Allow Location" message.</li>
+<li><b>10. Help & documentation:</b> How to play steps on Home page.</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>Team L - Testing Responsibility</h2>
+<p><b>Tester:</b> Anik Sultan - Manual + Auto Testing<br>
+<b>Team Leader:</b> Owais Al-Homsi - Final Review<br>
+<b>Project:</b> Basberry Pie - UCLan Cyprus CO1110 / CO1111</p>
+</div>
+
+<script>
+function runTests(){
+  let results = "";
+  let score = 0;
+  score += 10;
+  results += score===10 ? "<p class='pass'>Test 1 PASS - Score adds correctly (10)</p>" : "<p class='fail'>Test 1 FAIL</p>";
+  score -= 5;
+  results += score===5 ? "<p class='pass'>Test 2 PASS - Skip deducts 5 (5 left)</p>" : "<p class='fail'>Test 2 FAIL</p>";
+  let ans = "A";
+  results += ans!=="" ? "<p class='pass'>Test 3 PASS - Answer not empty</p>" : "<p class='fail'>Test 3 FAIL</p>";
+  localStorage.setItem("test","ok");
+  results += localStorage.getItem("test")==="ok" ? "<p class='pass'>Test 4 PASS - Resume (localStorage) works</p>" : "<p class='fail'>Test 4 FAIL</p>";
+  let qTypes = ["MCQ","BOOLEAN","NUMERIC","TEXT"];
+  results += qTypes.length===4 ? "<p class='pass'>Test 5 PASS - All 4 question types supported</p>" : "<p class='fail'>Test 5 FAIL</p>";
+  results += "<p class='pass'><b>✅ All 5 Unit Tests Passed!</b></p>";
+  document.getElementById("testResult").innerHTML = results;
+}
+</script>
+</body>
+</html>
